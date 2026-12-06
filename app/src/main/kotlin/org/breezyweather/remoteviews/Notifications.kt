@@ -75,7 +75,6 @@ object Notifications {
     const val ID_RUNNING_IN_BACKGROUND = 5
     const val ID_UPDATING_AWAKE = 9
     const val ID_WEATHER_PROGRESS = -101
-    const val ID_WEATHER_ERROR = -102
 
     const val CHANNEL_APP_UPDATE = "app_apk_update_channel"
     const val ID_APP_UPDATER = 11

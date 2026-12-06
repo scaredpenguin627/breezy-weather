@@ -49,7 +49,6 @@ import org.breezyweather.common.bus.EventBus
 import org.breezyweather.common.extensions.createFileInCacheDir
 import org.breezyweather.common.extensions.getFormattedDate
 import org.breezyweather.common.extensions.getIsoFormattedDate
-import org.breezyweather.common.extensions.getUriCompat
 import org.breezyweather.common.extensions.isOnline
 import org.breezyweather.common.extensions.isRunning
 import org.breezyweather.common.extensions.setForegroundSafely
@@ -59,6 +58,7 @@ import org.breezyweather.common.options.NotificationStyle
 import org.breezyweather.common.source.LocationResult
 import org.breezyweather.common.source.RefreshError
 import org.breezyweather.common.source.WeatherResult
+import org.breezyweather.common.utils.helpers.LogHelper
 import org.breezyweather.domain.location.model.getPlace
 import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.remoteviews.Notifications
@@ -345,11 +345,11 @@ class WeatherUpdateJob @AssistedInject constructor(
         }
 
         if (failedUpdates.isNotEmpty()) {
+            // Failures stay in the error file and in the in-app refresh error dialog: a background
+            // refresh that could not reach one source is not worth a notification, and a source
+            // that is having a bad day used to leave one there that never went away.
             val errorFile = writeErrorFile(failedUpdates)
-            notifier.showUpdateErrorNotification(
-                failedUpdates.groupBy { it.first }.size,
-                errorFile.getUriCompat(context)
-            )
+            LogHelper.log(msg = "Refresh finished with ${failedUpdates.size} error(s): ${errorFile.name}")
         }
         /*if (skippedUpdates.isNotEmpty()) {
             notifier.showUpdateSkippedNotification(skippedUpdates.size)

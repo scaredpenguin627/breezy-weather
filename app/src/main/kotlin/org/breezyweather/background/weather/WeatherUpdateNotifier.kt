@@ -17,7 +17,6 @@
 package org.breezyweather.background.weather
 
 import android.content.Context
-import android.net.Uri
 import androidx.core.app.NotificationCompat
 import breezyweather.domain.location.model.Location
 import org.breezyweather.R
@@ -79,29 +78,6 @@ class WeatherUpdateNotifier(
                 .setProgress(total, current, false)
                 .build()
         )
-    }
-
-    /**
-     * Shows notification containing update entries that failed with action to open full log.
-     *
-     * @param failed Number of entries that failed to update.
-     * @param uri Uri for error log file containing all titles that failed.
-     */
-    fun showUpdateErrorNotification(failed: Int, uri: Uri) {
-        if (failed == 0) {
-            return
-        }
-
-        context.notify(
-            Notifications.ID_WEATHER_ERROR,
-            Notifications.CHANNEL_BACKGROUND
-        ) {
-            setContentTitle(context.resources.getQuantityString(R.plurals.notification_update_error, failed, failed))
-            setContentText(context.getString(R.string.action_show_errors))
-            setSmallIcon(R.drawable.ic_running_in_background)
-
-            setContentIntent(NotificationReceiver.openErrorLogPendingActivity(context, uri))
-        }
     }
 
     /**
