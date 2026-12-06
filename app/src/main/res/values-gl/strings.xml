@@ -12,7 +12,7 @@
     <string name="temperature_feels_like_with_unit">Sensación térmica %s</string>
     <string name="temperature_wind_chill">Sensación térmica fría por vento</string>
     <string name="precipitation_duration">Duración das precipitacións</string>
-    <string name="precipitation_thunderstorm">Treboada</string>
+    <string name="precipitation_thunderstorm">Tronada</string>
     <string name="precipitation_rain">Choiva</string>
     <string name="precipitation_snow">Neve</string>
     <string name="precipitation_ice">Resío</string>
@@ -182,13 +182,13 @@
     <string name="pressure_short">Presión</string>
     <string name="visibility_short">Visibilidade</string>
     <string name="dew_point">Punto de resío</string>
-    <string name="daytime">De día</string>
+    <string name="daytime">Polo día</string>
     <string name="weather_message_data_refresh_failed">Erro ao actualizar os datos</string>
     <string name="sunshine_duration">Horas de sol</string>
     <string name="dew_point_short">Punto de resío</string>
     <string name="cloud_cover">Nubeiro</string>
     <string name="weather_message_unsupported_feature">A fonte non admite un dos datos solicitados</string>
-    <string name="nighttime">Noite</string>
+    <string name="nighttime">Pola noite</string>
     <string name="sunshine">Luz do sol</string>
     <string name="weather_source_continent_worldwide">Mundial</string>
     <string name="weather_source_continent_africa">África</string>
@@ -600,7 +600,7 @@
     <string name="settings_background_updates_refresh_title">Frecuencia de actualización</string>
     <string name="settings_background_updates_refresh_never">Xamais</string>
     <string name="settings_background_updates_refresh_never_warning1">Ao desactivar as actualizacións en segundo plano, deixarás de recibir notificacións de alertas ou precipitacións. Os widgets non se actualizarán ata que abras a aplicación.</string>
-    <string name="settings_background_updates_refresh_never_warning2">O proceso de actualización en segundo plano é lixeiro: só actualiza a túa primeira localización segundo a frecuencia que elixas, e as localizacións secundarias só se actualizan unha vez ao día se as necesitas. É eficiente en consumo de batería e non debería superar os %d MB de consumo de datos ao mes.</string>
+    <string name="settings_background_updates_refresh_never_warning2">O proceso de actualización en segundo plano é lixeiro: só actualiza a túa primeira localización segundo a frecuencia que elixas, e as localizacións secundarias só se actualizan unha vez ao día se as precisas. É eficiente en consumo de batería e non debería superar os %d MB de consumo de datos ao mes.</string>
     <string name="settings_background_updates_refresh_never_warning3">Considera usar unha frecuencia de actualización menos frecuente no canto de desactivar as actualizacións en segundo plano; se non, preme “Continuar” se aínda queres seguir adiante.</string>
     <string name="settings_background_updates_refresh_skip_when_battery_low">Saltar cando a batería estea baixa</string>
     <string name="settings_background_updates_section_troubleshoot">Solucionar problemas</string>
@@ -627,7 +627,7 @@
     <string name="settings_location_access_precise_summaryOff">Activa “Usar localización precisa” se tes problemas para obter unha localización.</string>
     <string name="settings_weather_source_non_freenet">%s (servizo de rede non libre)</string>
     <string name="settings_weather_source_not_configured">%s (non configurado)</string>
-    <string name="settings_weather_source_current_position_disclaimer">É posible que haxa máis fontes meteorolóxicas dispoñibles para a túa localización despois da primeira actualización.</string>
+    <string name="settings_weather_source_current_position_disclaimer">É posible que haxa máis fontes meteorolóxicas dispoñibles para a túa localización após a primeira actualización.</string>
     <string name="settings_source_api_key_invalid">O valor non está no formato esperado</string>
     <string name="settings_appearance_section_regional">Idioma e rexión</string>
     <string name="settings_appearance_section_theme">Tema</string>
@@ -693,7 +693,7 @@
     <string name="settings_debug_dump_crash_logs_summary">Garda rexistros de erros nun ficheiro para compartilos cos desenvolvedores</string>
     <string name="settings_debug_dump_crash_logs_saved">Rexistros de erros gardados</string>
     <string name="settings_debug_dump_crash_logs_tap_to_open">Preme para abrir</string>
-    <string name="settings_changes_apply_after_restart">Os trocos terán efecto despois de reiniciar</string>
+    <string name="settings_changes_apply_after_restart">Os trocos terán efecto após reiniciar</string>
     <string name="settings_items_drag_to_sort">Preme e arrastra os elementos da lista para ordenalos</string>
     <string name="settings_item_delete">Eliminar este elemento</string>
     <string name="settings_enabled">Activado</string>
