@@ -35,7 +35,7 @@ enum class PollutantConcentrationUnit(
         short = R.string.volume_m3_per_short,
         long = R.string.volume_m3_per_long
     ),
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     override val decimals: UnitDecimals,
     val chartStep: Double,
@@ -97,6 +97,7 @@ enum class PollutantConcentrationUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         // Translations missing for Esperanto in CLDR
         if (locale.language.equals("eo", ignoreCase = true)) {
@@ -108,7 +109,8 @@ enum class PollutantConcentrationUnit(
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,
-                useMeasureFormat = useMeasureFormat
+                useMeasureFormat = useMeasureFormat,
+                decimals = decimals
             )
         }
         val correctedLocale = locale.let {
@@ -133,7 +135,8 @@ enum class PollutantConcentrationUnit(
             locale = correctedLocale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useNumberFormatter
+            useMeasureFormat = useNumberFormatter,
+            decimals = decimals
         )
     }
 

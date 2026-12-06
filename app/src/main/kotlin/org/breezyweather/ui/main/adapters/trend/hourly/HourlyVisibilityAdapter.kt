@@ -28,6 +28,7 @@ import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
+import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
 import org.breezyweather.ui.theme.ThemeManager
@@ -35,6 +36,7 @@ import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.ui.theme.weatherView.WeatherViewController
 import org.breezyweather.unit.formatting.UnitWidth
+import org.breezyweather.unit.formatting.trendLabelDecimals
 import kotlin.math.max
 
 /**
@@ -49,6 +51,17 @@ class HourlyVisibilityAdapter(
     private val mVisibilities: Array<Float?>
     private var mHighestVisibility: Float? = null
     private var mLowestVisibility: Float = 0f
+
+    /**
+     * Decimals the labels need so that the printed number and the plotted height agree.
+     */
+    private val labelDecimals: Int by lazy {
+        trendLabelDecimals(
+            unit = SettingsManager.getInstance(activity).getDistanceUnit(activity),
+            highest = mHighestVisibility?.toDouble(),
+            lowest = mLowestVisibility.toDouble()
+        )
+    }
 
     inner class ViewHolder(itemView: View) : AbsHourlyTrendAdapter.ViewHolder(itemView) {
         private val mPolylineAndHistogramView = PolylineAndHistogramView(itemView.context)
@@ -75,7 +88,7 @@ class HourlyVisibilityAdapter(
             mPolylineAndHistogramView.setData(
                 buildVisibilityArrayForItem(mVisibilities, position),
                 null,
-                hourly.visibility?.formatValue(activity),
+                hourly.visibility?.formatValue(activity, valueDecimals = labelDecimals),
                 null,
                 mHighestVisibility,
                 mLowestVisibility,

@@ -29,12 +29,14 @@ import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
+import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.domain.weather.model.getHalfDayPrecipitationColor
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.common.widgets.trend.chart.DoubleHistogramView
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
+import org.breezyweather.unit.formatting.trendLabelDecimals
 import org.breezyweather.unit.precipitation.Precipitation.Companion.millimeters
 
 /**
@@ -47,6 +49,17 @@ class DailyPrecipitationAdapter(
 ) : AbsDailyTrendAdapter(activity, location) {
     private val mResourceProvider: ResourceProvider = provider
     private var mHighestPrecipitation = Precipitation.PRECIPITATION_HALF_DAY_HEAVY.millimeters.inMicrometers.toFloat()
+
+    /**
+     * Decimals the labels need so that the printed number and the plotted height agree.
+     */
+    private val labelDecimals: Int by lazy {
+        trendLabelDecimals(
+            unit = SettingsManager.getInstance(activity).getPrecipitationUnit(activity),
+            highest = mHighestPrecipitation.toDouble(),
+            lowest = 0.0
+        )
+    }
 
     inner class ViewHolder(itemView: View) : AbsDailyTrendAdapter.ViewHolder(itemView) {
         private val mDoubleHistogramView: DoubleHistogramView
@@ -86,8 +99,8 @@ class DailyPrecipitationAdapter(
             mDoubleHistogramView.setData(
                 daytimePrecipitation?.value?.toFloat(),
                 nighttimePrecipitation?.value?.toFloat(),
-                daytimePrecipitation?.formatValue(activity),
-                nighttimePrecipitation?.formatValue(activity),
+                daytimePrecipitation?.formatValue(activity, valueDecimals = labelDecimals),
+                nighttimePrecipitation?.formatValue(activity, valueDecimals = labelDecimals),
                 mHighestPrecipitation
             )
             mDoubleHistogramView.setLineColors(

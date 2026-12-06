@@ -78,7 +78,11 @@ class PanahonService @Inject constructor(
         }
         if (weatherFeatures.isEmpty()) return alerts
         val weather = mapApi.getMap()
-            .timeout(12, TimeUnit.SECONDS)
+            .timeout(MAP_SESSION_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            // The map page is a ~120 kB cold request whose only purpose is the session token and
+            // the ECMWF run, and it is what tells whether the forecast is usable at all: retrying
+            // once keeps a single slow attempt from leaving the location without any forecast.
+            .retry(1)
             .map { it.toPanahonMapSession() }
             .flatMap { session -> requestPointWeather(session, location, weatherFeatures) }
             .onErrorReturn { error -> WeatherWrapper(failedFeatures = weatherFeatures.associateWith { error }) }
@@ -94,6 +98,15 @@ class PanahonService @Inject constructor(
             )
         }
     }
+
+    companion object {
+        /**
+         * The map page is a cold, ~120 kB request that runs on the refresh thread; a 12 s budget
+         * regularly expired on mobile networks and dropped the whole forecast with it.
+         */
+        private const val MAP_SESSION_TIMEOUT_SECONDS = 30L
+        private const val POINT_FORECAST_TIMEOUT_SECONDS = 20L
+    }
     private fun requestPointWeather(
         session: PanahonMapSession,
         location: Location,
@@ -105,7 +118,7 @@ class PanahonService @Inject constructor(
             session.initialization.toString(),
             session.token,
             session.cookie
-        ).timeout(12, TimeUnit.SECONDS)
+        ).timeout(POINT_FORECAST_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .map { Result.success(it.toPointHours(session.initialization, System.currentTimeMillis())) }
             .onErrorReturn { Result.failure(it) }
             .flatMap { point ->

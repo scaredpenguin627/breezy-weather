@@ -1141,7 +1141,7 @@ To receive local warnings independently of your forecast provider, select PANaHO
 
 Select **DENR-EMB** as the air quality source for a location within 10 km of a mapped Metro Manila monitoring station with a reading. The [EMB NCR report](https://ncr.emb.gov.ph/realtimeairmonitoring/) supplies PM2.5 and PM10 subindices. The home card shows the higher available subindex at the selected station, with details on tap. The details show the station name, the clock as printed on the report and the time the collector fetched it. If a saved location using EMB moves outside the mapped network, its card shows a coverage message and clears the old reading.
 
-The app reads [the fork’s JSON feed](https://raw.githubusercontent.com/scaredpenguin627/breezy-weather/emb-data/aqi.json) and matches stations on the device. GitHub Actions runs the [panahon-zh collector](https://github.com/scaredpenguin627/panahon-zh/tree/legacy/services/emb-aqi) hourly. A failed collection leaves the last successful snapshot available. To use a different deployment, enter the full HTTPS URL of its `/api/aqi` endpoint in the DENR-EMB source settings.
+The app reads the report straight from the Power BI report the EMB page embeds, and matches stations on the device: it resolves the report cluster, fetches the report metadata and runs the report’s own queries, so no copy of the data has to be republished for the app to stay current. The semantic queries live in `app/src/main/res/raw/emb_*_recipe.json` and only need updating if EMB restructures the report. The source has no settings: there is no feed to configure, and nothing has to be republished for the reading to stay current.
 
 ### Serviços Meteorológicos e Geofísicos
 

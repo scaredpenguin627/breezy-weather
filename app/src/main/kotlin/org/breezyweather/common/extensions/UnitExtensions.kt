@@ -55,6 +55,7 @@ fun Temperature.formatMeasure(
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
     showSign: Boolean = false,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -65,7 +66,8 @@ fun Temperature.formatMeasure(
         locale = context.currentLocale,
         showSign = showSign,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -77,6 +79,7 @@ fun Temperature.formatValue(
     context: Context,
     unit: TemperatureUnit,
     width: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return formatValue(
@@ -84,7 +87,8 @@ fun Temperature.formatValue(
         width = width,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -128,6 +132,7 @@ fun Distance.formatMeasure(
     context: Context,
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -137,7 +142,8 @@ fun Distance.formatMeasure(
         unitWidth = unitWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -147,6 +153,7 @@ fun Distance.formatMeasure(
 fun Distance.formatValue(
     context: Context,
     width: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return formatValue(
@@ -154,7 +161,8 @@ fun Distance.formatValue(
         width = width,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -174,6 +182,7 @@ fun Speed.formatMeasure(
     context: Context,
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -183,7 +192,8 @@ fun Speed.formatMeasure(
         unitWidth = unitWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -193,6 +203,7 @@ fun Speed.formatMeasure(
 fun Speed.formatValue(
     context: Context,
     width: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return formatValue(
@@ -200,7 +211,8 @@ fun Speed.formatValue(
         width = width,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -212,6 +224,7 @@ fun Precipitation.formatMeasure(
     unit: PrecipitationUnit = SettingsManager.getInstance(context).getPrecipitationUnit(context),
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -221,7 +234,8 @@ fun Precipitation.formatMeasure(
         unitWidth = unitWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -232,6 +246,7 @@ fun Precipitation.formatValue(
     context: Context,
     unit: PrecipitationUnit = SettingsManager.getInstance(context).getPrecipitationUnit(context),
     width: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return formatValue(
@@ -239,7 +254,8 @@ fun Precipitation.formatValue(
         width = width,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -270,6 +286,7 @@ fun Pressure.formatMeasure(
     context: Context,
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -279,7 +296,8 @@ fun Pressure.formatMeasure(
         unitWidth = unitWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -289,6 +307,7 @@ fun Pressure.formatMeasure(
 fun Pressure.formatValue(
     context: Context,
     width: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return formatValue(
@@ -296,7 +315,8 @@ fun Pressure.formatValue(
         width = width,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -308,6 +328,7 @@ fun PollutantConcentrationUnit.formatMeasure(
     value: Number,
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -317,7 +338,8 @@ fun PollutantConcentrationUnit.formatMeasure(
         unitWidth = unitWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -329,6 +351,7 @@ fun PollenConcentrationUnit.formatMeasure(
     value: Number,
     valueWidth: UnitWidth = UnitWidth.SHORT,
     unitWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -338,7 +361,8 @@ fun PollenConcentrationUnit.formatMeasure(
         unitWidth = unitWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -370,6 +394,7 @@ fun Duration.formatTime(
 fun Ratio.formatPercent(
     context: Context,
     valueWidth: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return format(
@@ -378,7 +403,8 @@ fun Ratio.formatPercent(
         valueWidth = valueWidth,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 
@@ -388,6 +414,7 @@ fun Ratio.formatPercent(
 fun Ratio.formatValue(
     context: Context,
     width: UnitWidth = UnitWidth.SHORT,
+    valueDecimals: Int? = null,
 ): String {
     val settings = SettingsManager.getInstance(context)
     return formatValue(
@@ -395,7 +422,8 @@ fun Ratio.formatValue(
         width = width,
         locale = context.currentLocale,
         useNumberFormatter = settings.useNumberFormatter,
-        useMeasureFormat = settings.useMeasureFormat
+        useMeasureFormat = settings.useMeasureFormat,
+        decimals = valueDecimals
     )
 }
 

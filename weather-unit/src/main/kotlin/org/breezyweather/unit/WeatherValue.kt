@@ -41,9 +41,10 @@ interface WeatherValue<T : WeatherUnit> {
         locale: Locale = Locale.getDefault(),
         useNumberFormatter: Boolean = true,
         useMeasureFormat: Boolean = true,
+        decimals: Int? = null,
     ): String {
         return toDouble(unit).format(
-            decimals = unit.getPrecision(width),
+            decimals = decimals ?: unit.getPrecision(width),
             locale = locale,
             useNumberFormatter = useNumberFormatter,
             useNumberFormat = useMeasureFormat
@@ -69,6 +70,7 @@ interface WeatherValue<T : WeatherUnit> {
         showSign: Boolean = false,
         useNumberFormatter: Boolean = true,
         useMeasureFormat: Boolean = true,
+        decimals: Int? = null,
     ): String {
         return unit.format(
             context = context,
@@ -78,7 +80,8 @@ interface WeatherValue<T : WeatherUnit> {
             locale = locale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useMeasureFormat
+            useMeasureFormat = useMeasureFormat,
+            decimals = decimals
         )
     }
 
@@ -91,6 +94,7 @@ interface WeatherValue<T : WeatherUnit> {
      * @param locale the locale for the formatting, or the default system locale
      * @param useNumberFormatter true if [NumberFormatter] should be used for value formatting on compatible devices
      * @param useMeasureFormat true if [MeasureFormat] should be used for value formatting on compatible Android devices
+     * @param decimals the number of decimals to display, overriding the number [valueWidth] implies
      */
     fun formatWithAndroidTranslations(
         context: Context,
@@ -101,6 +105,7 @@ interface WeatherValue<T : WeatherUnit> {
         locale: Locale = Locale.getDefault(),
         useNumberFormatter: Boolean = true,
         useMeasureFormat: Boolean = true,
+        decimals: Int? = null,
     ): String {
         return unit.formatWithAndroidTranslations(
             context = context,
@@ -109,7 +114,8 @@ interface WeatherValue<T : WeatherUnit> {
             unitWidth = unitWidth,
             locale = locale,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useMeasureFormat
+            useMeasureFormat = useMeasureFormat,
+            decimals = decimals
         )
     }
 }

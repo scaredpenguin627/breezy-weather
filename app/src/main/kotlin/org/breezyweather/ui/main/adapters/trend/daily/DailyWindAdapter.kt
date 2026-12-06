@@ -30,12 +30,14 @@ import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
+import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.domain.weather.model.drawableArrow
 import org.breezyweather.domain.weather.model.getColor
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getGustsColor
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.common.widgets.trend.chart.DoubleHistogramView
+import org.breezyweather.unit.formatting.trendLabelDecimals
 import org.breezyweather.unit.speed.Speed.Companion.metersPerSecond
 
 /**
@@ -46,6 +48,17 @@ class DailyWindAdapter(
     location: Location,
 ) : AbsDailyTrendAdapter(activity, location) {
     private var mHighestWindSpeed = 15.metersPerSecond.inCentimetersPerSecond.toFloat() // TODO: Make this a const
+
+    /**
+     * Decimals the labels need so that the printed number and the plotted height agree.
+     */
+    private val labelDecimals: Int by lazy {
+        trendLabelDecimals(
+            unit = SettingsManager.getInstance(activity).getSpeedUnit(activity),
+            highest = mHighestWindSpeed.toDouble(),
+            lowest = 0.0
+        )
+    }
     private var mHasNotableDayGusts = false
     private var mHasNotableNightGusts = false
 
@@ -83,14 +96,20 @@ class DailyWindAdapter(
             val daySpeed = daily.day?.wind?.speed
             val dayGusts = daily.day?.wind?.gusts
             val dayGustsStr = when {
-                dayGusts != null && daySpeed != null && dayGusts > daySpeed -> dayGusts.formatValue(activity)
+                dayGusts != null && daySpeed != null && dayGusts > daySpeed -> dayGusts.formatValue(
+                    activity,
+                    valueDecimals = labelDecimals
+                )
                 mHasNotableDayGusts -> "" // Reserve space so texts stay aligned across the trend
                 else -> null
             }
             val nightSpeed = daily.night?.wind?.speed
             val nightGusts = daily.night?.wind?.gusts
             val nightGustsStr = when {
-                nightGusts != null && nightSpeed != null && nightGusts > nightSpeed -> nightGusts.formatValue(activity)
+                nightGusts != null && nightSpeed != null && nightGusts > nightSpeed -> nightGusts.formatValue(
+                    activity,
+                    valueDecimals = labelDecimals
+                )
                 mHasNotableNightGusts -> "" // Reserve space so texts stay aligned across the trend
                 else -> null
             }
@@ -98,8 +117,8 @@ class DailyWindAdapter(
             mDoubleHistogramView.setData(
                 daySpeed?.value?.toFloat(),
                 nightSpeed?.value?.toFloat(),
-                daySpeed?.formatValue(activity),
-                nightSpeed?.formatValue(activity),
+                daySpeed?.formatValue(activity, valueDecimals = labelDecimals),
+                nightSpeed?.formatValue(activity, valueDecimals = labelDecimals),
                 mHighestWindSpeed,
                 dayGusts?.value?.toFloat(),
                 nightGusts?.value?.toFloat(),

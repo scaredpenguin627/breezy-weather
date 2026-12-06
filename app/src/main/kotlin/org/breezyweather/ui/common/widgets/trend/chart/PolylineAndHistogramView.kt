@@ -568,18 +568,22 @@ class PolylineAndHistogramView @JvmOverloads constructor(
 
     private fun computeCoordinates() {
         val canvasHeight = (measuredHeight - marginTop - marginBottom).toFloat()
+        val chartBottom = (measuredHeight - marginBottom).toFloat()
         if (mHighestPolylineValue != null && mLowestPolylineValue != null) {
+            val highest = mHighestPolylineValue!!
+            val lowest = mLowestPolylineValue!!
             mHighPolylineValues?.let {
                 for (i in it.indices) {
                     if (it[i] == null) {
                         mHighPolylineY[i] = 0
                     } else {
-                        mHighPolylineY[i] = computeSingleCoordinate(
+                        mHighPolylineY[i] = trendValueCoordinate(
                             canvasHeight,
+                            chartBottom,
                             it[i]!!,
-                            mHighestPolylineValue!!,
-                            mLowestPolylineValue!!
-                        )
+                            highest,
+                            lowest
+                        ).toInt()
                     }
                 }
             }
@@ -588,42 +592,35 @@ class PolylineAndHistogramView @JvmOverloads constructor(
                     if (it[i] == null) {
                         mLowPolylineY[i] = 0
                     } else {
-                        mLowPolylineY[i] = computeSingleCoordinate(
+                        mLowPolylineY[i] = trendValueCoordinate(
                             canvasHeight,
+                            chartBottom,
                             it[i]!!,
-                            mHighestPolylineValue!!,
-                            mLowestPolylineValue!!
-                        )
+                            highest,
+                            lowest
+                        ).toInt()
                     }
                 }
             }
         }
         if (mHistogramValue != null && mHighestHistogramValue != null && mLowestHistogramValue != null) {
-            mHistogramY = computeSingleCoordinate(
+            mHistogramY = trendValueCoordinate(
                 canvasHeight,
+                chartBottom,
                 mHistogramValue!!,
                 mHighestHistogramValue!!,
                 mLowestHistogramValue!!
-            )
+            ).toInt()
         }
         if (mSecondaryHistogramValue != null && mHighestHistogramValue != null && mLowestHistogramValue != null) {
-            mSecondaryHistogramY = computeSingleCoordinate(
+            mSecondaryHistogramY = trendValueCoordinate(
                 canvasHeight,
+                chartBottom,
                 mSecondaryHistogramValue!!,
                 mHighestHistogramValue!!,
                 mLowestHistogramValue!!
-            )
+            ).toInt()
         }
-    }
-
-    private fun computeSingleCoordinate(
-        canvasHeight: Float,
-        value: Float,
-        max: Float,
-        min: Float,
-    ): Int {
-        if (isDailyTemperatureChart && max == min) return (marginTop + canvasHeight / 2f).toInt()
-        return ((measuredHeight - marginBottom - (canvasHeight * (value - min) / (max - min)))).toInt()
     }
 
     private fun getRTLCompactX(x: Float): Float {
@@ -652,4 +649,20 @@ class PolylineAndHistogramView @JvmOverloads constructor(
                 4f
         private const val SECONDARY_HISTOGRAM_ALPHA = 0.3f
     }
+}
+
+/**
+ * Vertical position, in pixels from the top of the view, of [value] inside a chart that maps
+ * [min] to [chartBottom] and [max] to the top of the [chartHeight] tall plotting area.
+ * A flat series is centred instead of being divided by zero.
+ */
+internal fun trendValueCoordinate(
+    chartHeight: Float,
+    chartBottom: Float,
+    value: Float,
+    max: Float,
+    min: Float,
+): Float {
+    if (max <= min) return chartBottom - chartHeight / 2f
+    return chartBottom - chartHeight * (value - min) / (max - min)
 }

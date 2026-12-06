@@ -28,8 +28,10 @@ import org.breezyweather.common.extensions.getUriCompat
 import org.breezyweather.common.extensions.notify
 import org.breezyweather.common.extensions.withNonCancellableContext
 import org.breezyweather.common.extensions.withUIContext
+import org.breezyweather.common.utils.helpers.LogHelper
 import org.breezyweather.common.utils.helpers.SnackbarHelper
 import org.breezyweather.remoteviews.Notifications
+import java.io.File
 
 /**
  * Taken from Mihon
@@ -45,8 +47,20 @@ class CrashLogUtils(
     suspend fun dumpLogs() = withNonCancellableContext {
         try {
             val file = context.createFileInCacheDir("breezyweather_crash_logs.txt")
-            Runtime.getRuntime().exec("logcat *:E -d -f ${file.absolutePath}").waitFor()
             file.appendText(getDebugInfo())
+            file.appendText("\n\n--- Last refresh errors ---\n")
+            file.appendText(getLastRefreshErrors())
+
+            /*
+             * `logcat` used to be read here, but an app cannot open the system log any more since
+             * Android 10, which left this export with nothing but the device header. The app keeps
+             * its own ring of recent log lines and stack traces instead (see LogHelper).
+             */
+            file.appendText("\n\n--- App logs ---\n")
+            val entries = LogHelper.dump()
+            file.appendText(
+                if (entries.isEmpty()) "No log entries recorded yet." else entries.joinToString("\n")
+            )
 
             showNotification(file.getUriCompat(context))
         } catch (e: Throwable) {
@@ -64,6 +78,19 @@ class CrashLogUtils(
             Device name: ${Build.DEVICE} (${Build.PRODUCT})
             Device model: ${Build.MODEL}
         """.trimIndent()
+    }
+
+    /**
+     * The refresh errors are the failure log users usually need: unlike the ring, they survive
+     * restarts because the update job writes them to the cache directory.
+     */
+    private fun getLastRefreshErrors(): String {
+        return try {
+            val errors = File(context.externalCacheDir, "breezyweather_update_errors.txt")
+            if (errors.isFile) errors.readText().trim() else "No refresh error recorded."
+        } catch (e: Throwable) {
+            "Unable to read the refresh errors: ${e.message}"
+        }
     }
 
     private fun showNotification(uri: Uri) {

@@ -32,7 +32,7 @@ enum class DistanceUnit(
     override val displayName: UnitTranslation,
     override val nominative: UnitTranslation,
     override val per: UnitTranslation? = null,
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     override val decimals: UnitDecimals,
     val chartStep: (Double) -> Double,
@@ -156,6 +156,7 @@ enum class DistanceUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         val correctedLocale = locale.let {
             /*
@@ -179,7 +180,8 @@ enum class DistanceUnit(
             locale = correctedLocale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useNumberFormatter
+            useMeasureFormat = useNumberFormatter,
+            decimals = decimals
         )
     }
 

@@ -53,6 +53,9 @@ enum class PollenConcentrationUnit(
 
     override fun getPerMeasureUnit(): MeasureUnit? = null
 
+    /** Grains per cubic meter is also the reference unit, so there is nothing to convert. */
+    override val convertFromReference: (Double) -> Double = { valueInDefaultUnit -> valueInDefaultUnit }
+
     override fun getDisplayName(
         context: Context,
         locale: Locale,

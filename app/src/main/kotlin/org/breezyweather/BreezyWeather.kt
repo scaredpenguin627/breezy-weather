@@ -33,6 +33,7 @@ import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.uiModeManager
 import org.breezyweather.common.extensions.workManager
 import org.breezyweather.common.utils.AndroidSignatureFinder
+import org.breezyweather.common.utils.helpers.ErrorStreamBridge
 import org.breezyweather.common.utils.helpers.LogHelper
 import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.remoteviews.Notifications
@@ -82,6 +83,10 @@ class BreezyWeather : Application(), Configuration.Provider {
         super.onCreate()
 
         instance = this
+
+        // Keep the stack traces printed by the sources in the app's own ring, as the system logcat
+        // is no longer readable by apps since Android 10.
+        ErrorStreamBridge.install()
 
         setupNotificationChannels()
 

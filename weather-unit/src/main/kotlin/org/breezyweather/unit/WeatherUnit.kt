@@ -64,6 +64,12 @@ interface WeatherUnit {
      */
     val decimals: UnitDecimals
 
+    /**
+     * Converts a value expressed in this unit into the reference unit the values are stored in
+     * (decidegrees Celsius for temperatures, and so on)
+     */
+    val convertFromReference: (Double) -> Double
+
     fun getDisplayName(
         context: Context,
         locale: Locale = Locale.getDefault(),
@@ -149,6 +155,7 @@ interface WeatherUnit {
         showSign: Boolean = false,
         useNumberFormatter: Boolean = true,
         useMeasureFormat: Boolean = true,
+        decimals: Int? = null,
     ): String {
         if (getMeasureUnit() != null &&
             (getPerMeasureUnit() == null || supportsMeasureFormatPerUnit()) &&
@@ -159,7 +166,7 @@ interface WeatherUnit {
                     locale = locale,
                     value = value,
                     perUnit = getPerMeasureUnit(),
-                    precision = getPrecision(valueWidth),
+                    precision = decimals ?: getPrecision(valueWidth),
                     numberFormatterWidth = unitWidth.numberFormatterWidth!!,
                     showSign = showSign
                 )
@@ -170,7 +177,7 @@ interface WeatherUnit {
                     locale = locale,
                     value = value,
                     perUnit = getPerMeasureUnit(),
-                    precision = getPrecision(valueWidth),
+                    precision = decimals ?: getPrecision(valueWidth),
                     measureFormatWidth = unitWidth.measureFormatWidth!!
                 )
             }
@@ -184,7 +191,8 @@ interface WeatherUnit {
             locale = locale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useMeasureFormat
+            useMeasureFormat = useMeasureFormat,
+            decimals = decimals
         )
     }
 
@@ -197,6 +205,7 @@ interface WeatherUnit {
         showSign: Boolean = false,
         useNumberFormatter: Boolean = true,
         useMeasureFormat: Boolean = true,
+        decimals: Int? = null,
     ): String {
         val formattingWithoutPer = context.getString(
             when (unitWidth) {
@@ -205,7 +214,7 @@ interface WeatherUnit {
                 UnitWidth.NARROW -> nominative.narrow
             },
             value.format(
-                decimals = getPrecision(valueWidth),
+                decimals = decimals ?: getPrecision(valueWidth),
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,

@@ -17,7 +17,6 @@
 package org.breezyweather.sources.emb
 
 import android.content.Context
-import androidx.compose.ui.text.input.KeyboardType
 import breezyweather.domain.location.model.Location
 import breezyweather.domain.source.SourceFeature
 import breezyweather.domain.weather.model.AirQuality
@@ -25,49 +24,35 @@ import breezyweather.domain.weather.wrappers.AirQualityWrapper
 import breezyweather.domain.weather.wrappers.WeatherWrapper
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.reactivex.rxjava3.core.Observable
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import org.breezyweather.R
 import org.breezyweather.common.exceptions.InvalidOrIncompleteDataException
 import org.breezyweather.common.exceptions.OutdatedServerDataException
 import org.breezyweather.common.exceptions.UnsupportedFeatureException
-import org.breezyweather.common.preference.EditTextPreference
 import org.breezyweather.common.preference.Preference
-import org.breezyweather.domain.settings.SourceConfigStore
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Named
 
 class EmbService @Inject constructor(
-    @ApplicationContext context: Context,
+    @ApplicationContext private val context: Context,
     @Named("JsonClient") jsonClient: Retrofit.Builder,
 ) : EmbServiceStub() {
 
     override val privacyPolicyUrl =
-        "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        "https://privacy.microsoft.com/privacystatement"
     override val attributionLinks = mapOf("DENR-EMB NCR" to "https://ncr.emb.gov.ph/realtimeairmonitoring/")
 
-    private val api by lazy {
-        jsonClient.baseUrl("https://raw.githubusercontent.com/").build().create(EmbApi::class.java)
-    }
-    private val config = SourceConfigStore(context, id)
-    private val endpoint: String
-        get() = config.getString("endpoint", null)?.takeIf { it.isNotBlank() } ?: DEFAULT_ENDPOINT
-    override val isConfigured: Boolean
-        get() = endpoint.toHttpUrlOrNull()?.isHttps == true
+    /** Nothing to configure: the report is read from the source itself. */
+    override val isConfigured = true
 
-    override fun getPreferences(context: Context): List<Preference> = listOf(
-        EditTextPreference(
-            titleId = R.string.settings_weather_source_emb_endpoint,
-            content = config.getString("endpoint", null),
-            placeholder = DEFAULT_ENDPOINT,
-            summary = { _, content -> content.ifBlank { DEFAULT_ENDPOINT } },
-            regex = Regex("""https://[^\s/]+/[^\s]+""", RegexOption.IGNORE_CASE),
-            regexError = context.getString(R.string.settings_weather_source_emb_endpoint_hint),
-            keyboardType = KeyboardType.Uri,
-            onValueChanged = { config.edit().putString("endpoint", it.trim()).apply() }
+    override fun getPreferences(context: Context): List<Preference> = emptyList()
+
+    private val powerBi by lazy {
+        EmbPowerBi(
+            context,
+            jsonClient.baseUrl("https://app.powerbi.com/").build().create(EmbPowerBiApi::class.java)
         )
-    )
+    }
 
     override fun requestWeather(
         context: Context,
@@ -79,21 +64,15 @@ class EmbService @Inject constructor(
         ) {
             return Observable.error(UnsupportedFeatureException())
         }
-        val url = endpoint.toHttpUrlOrNull()?.takeIf { it.isHttps }
-            ?: return Observable.error(InvalidOrIncompleteDataException())
-        return api.getAirQuality(url).map { report ->
+        return powerBi.request().map { report ->
             WeatherWrapper(airQuality = report.toAirQuality(location, System.currentTimeMillis()))
         }
-    }
-
-    companion object {
-        private const val DEFAULT_ENDPOINT =
-            "https://raw.githubusercontent.com/scaredpenguin627/breezy-weather/emb-data/aqi.json"
     }
 }
 
 internal fun EmbReport.toAirQuality(location: Location, nowMillis: Long): AirQualityWrapper {
-    // The proxy can serve its last cached response when the upstream is unavailable.
+    // The report is read live, but EMB can still stop updating it: a snapshot nobody refreshed is
+    // not something to show as the current air quality.
     if (nowMillis - fetchedAt.time > TimeUnit.DAYS.toMillis(1)) {
         throw OutdatedServerDataException()
     }

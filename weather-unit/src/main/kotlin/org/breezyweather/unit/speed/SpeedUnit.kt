@@ -34,7 +34,7 @@ enum class SpeedUnit(
     override val displayName: UnitTranslation,
     override val nominative: UnitTranslation,
     override val per: UnitTranslation? = null,
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     override val decimals: UnitDecimals,
     val chartStep: Double,
@@ -240,6 +240,7 @@ enum class SpeedUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         // Translations missing in CLDR for some languages
         // Beaufort:
@@ -263,7 +264,8 @@ enum class SpeedUnit(
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,
-                useMeasureFormat = useMeasureFormat
+                useMeasureFormat = useMeasureFormat,
+                decimals = decimals
             )
         }
 
@@ -299,7 +301,8 @@ enum class SpeedUnit(
             locale = correctedLocale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useNumberFormatter
+            useMeasureFormat = useNumberFormatter,
+            decimals = decimals
         )
     }
 

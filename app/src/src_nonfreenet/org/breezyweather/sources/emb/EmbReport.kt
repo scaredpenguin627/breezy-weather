@@ -16,22 +16,18 @@
 
 package org.breezyweather.sources.emb
 
-import io.reactivex.rxjava3.core.Observable
 import kotlinx.serialization.Serializable
-import okhttp3.HttpUrl
 import org.breezyweather.common.serializer.DateSerializer
-import retrofit2.http.GET
-import retrofit2.http.Url
 import java.util.Date
 
-internal interface EmbApi {
-    @GET
-    fun getAirQuality(@Url url: HttpUrl): Observable<EmbReport>
-}
-
+/**
+ * The reading of the DENR-EMB report, as the source exposes it.
+ */
 @Serializable
 internal data class EmbReport(
+    /** When the report itself was last updated, not when it was read. */
     @Serializable(DateSerializer::class) val fetchedAt: Date,
+    /** The clock printed on the report, in its own wording. */
     val dataClock: String? = null,
     val stations: List<EmbStation>,
 )

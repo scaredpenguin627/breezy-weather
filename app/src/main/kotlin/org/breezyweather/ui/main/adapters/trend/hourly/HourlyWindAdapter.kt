@@ -31,12 +31,14 @@ import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
+import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.domain.weather.model.drawableArrow
 import org.breezyweather.domain.weather.model.getColor
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getGustsColor
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
+import org.breezyweather.unit.formatting.trendLabelDecimals
 import org.breezyweather.unit.speed.Speed.Companion.metersPerSecond
 
 /**
@@ -47,6 +49,17 @@ class HourlyWindAdapter(
     location: Location,
 ) : AbsHourlyTrendAdapter(activity, location) {
     private var mHighestWindSpeed = 15.metersPerSecond.inCentimetersPerSecond.toFloat() // TODO: Make this a const
+
+    /**
+     * Decimals the labels need so that the printed number and the plotted height agree.
+     */
+    private val labelDecimals: Int by lazy {
+        trendLabelDecimals(
+            unit = SettingsManager.getInstance(activity).getSpeedUnit(activity),
+            highest = mHighestWindSpeed.toDouble(),
+            lowest = 0.0
+        )
+    }
     private var mHasNotableGusts = false
 
     inner class ViewHolder(itemView: View) : AbsHourlyTrendAdapter.ViewHolder(itemView) {
@@ -78,7 +91,10 @@ class HourlyWindAdapter(
             val speed = hourly.wind?.speed
             val gusts = hourly.wind?.gusts
             val gustsStr = when {
-                gusts != null && speed != null && gusts > speed -> gusts.formatValue(activity)
+                gusts != null && speed != null && gusts > speed -> gusts.formatValue(
+                    activity,
+                    valueDecimals = labelDecimals
+                )
                 mHasNotableGusts -> "" // Reserve space so bars stay aligned
                 else -> null
             }
@@ -87,7 +103,7 @@ class HourlyWindAdapter(
                 null, null,
                 null, null,
                 speed?.value?.toFloat() ?: 0f,
-                speed?.formatValue(activity),
+                speed?.formatValue(activity, valueDecimals = labelDecimals),
                 mHighestWindSpeed, 0f,
                 gusts?.value?.toFloat(), gustsStr
             )

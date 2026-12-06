@@ -33,7 +33,7 @@ enum class TemperatureUnit(
     override val displayName: UnitTranslation,
     override val nominative: UnitTranslation,
     override val per: UnitTranslation? = null,
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     val convertDeviationFromReference: (Double) -> Double,
     val convertDeviationToReference: (Double) -> Double,
@@ -140,6 +140,7 @@ enum class TemperatureUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         // Always use %s° for narrow temperature formatting
         // Translations missing for Esperanto in CLDR
@@ -156,7 +157,8 @@ enum class TemperatureUnit(
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,
-                useMeasureFormat = useMeasureFormat
+                useMeasureFormat = useMeasureFormat,
+                decimals = decimals
             )
         }
 
@@ -182,7 +184,8 @@ enum class TemperatureUnit(
             locale = correctedLocale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useNumberFormatter
+            useMeasureFormat = useNumberFormatter,
+            decimals = decimals
         )
     }
 

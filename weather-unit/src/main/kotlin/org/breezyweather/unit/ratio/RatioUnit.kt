@@ -36,7 +36,7 @@ enum class RatioUnit(
     override val displayName: UnitTranslation,
     override val nominative: UnitTranslation,
     override val per: UnitTranslation? = null,
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     override val decimals: UnitDecimals,
     val chartStep: Double,
@@ -93,10 +93,11 @@ enum class RatioUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         if (this == FRACTION) {
             return value.format(
-                decimals = getPrecision(valueWidth),
+                decimals = decimals ?: getPrecision(valueWidth),
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,
@@ -109,7 +110,7 @@ enum class RatioUnit(
                 locale = locale,
                 value = value,
                 perUnit = null,
-                precision = getPrecision(valueWidth),
+                precision = decimals ?: getPrecision(valueWidth),
                 numberFormatterWidth = unitWidth.numberFormatterWidth!!,
                 showSign = showSign
             )
@@ -129,7 +130,8 @@ enum class RatioUnit(
             locale = locale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useMeasureFormat
+            useMeasureFormat = useMeasureFormat,
+            decimals = decimals
         )
     }
 

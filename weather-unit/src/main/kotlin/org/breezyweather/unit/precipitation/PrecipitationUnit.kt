@@ -34,7 +34,7 @@ enum class PrecipitationUnit(
     override val displayName: UnitTranslation,
     override val nominative: UnitTranslation,
     override val per: UnitTranslation? = null,
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     override val decimals: UnitDecimals,
     val chartStep: Double,
@@ -151,6 +151,7 @@ enum class PrecipitationUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         // Translations missing for Esperanto in CLDR
         if (locale.language.equals("eo", ignoreCase = true) && this == LITER_PER_SQUARE_METER) {
@@ -162,7 +163,8 @@ enum class PrecipitationUnit(
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,
-                useMeasureFormat = useMeasureFormat
+                useMeasureFormat = useMeasureFormat,
+                decimals = decimals
             )
         }
 
@@ -188,7 +190,8 @@ enum class PrecipitationUnit(
             locale = correctedLocale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useNumberFormatter
+            useMeasureFormat = useNumberFormatter,
+            decimals = decimals
         )
     }
 

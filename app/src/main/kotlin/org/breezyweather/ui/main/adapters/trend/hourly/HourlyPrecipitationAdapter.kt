@@ -29,6 +29,7 @@ import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
+import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.domain.weather.model.getHourlyPrecipitationColor
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
@@ -37,6 +38,7 @@ import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.ui.theme.weatherView.WeatherViewController
 import org.breezyweather.unit.formatting.UnitWidth
+import org.breezyweather.unit.formatting.trendLabelDecimals
 import org.breezyweather.unit.precipitation.Precipitation.Companion.millimeters
 
 /**
@@ -49,6 +51,17 @@ class HourlyPrecipitationAdapter(
 ) : AbsHourlyTrendAdapter(activity, location) {
     private val mResourceProvider: ResourceProvider = provider
     private var mHighestPrecipitation = Precipitation.PRECIPITATION_HOURLY_HEAVY.millimeters.inMicrometers.toFloat()
+
+    /**
+     * Decimals the labels need so that the printed number and the plotted height agree.
+     */
+    private val labelDecimals: Int by lazy {
+        trendLabelDecimals(
+            unit = SettingsManager.getInstance(activity).getPrecipitationUnit(activity),
+            highest = mHighestPrecipitation.toDouble(),
+            lowest = 0.0
+        )
+    }
 
     inner class ViewHolder(itemView: View) : AbsHourlyTrendAdapter.ViewHolder(itemView) {
         private val mPolylineAndHistogramView = PolylineAndHistogramView(itemView.context)
@@ -83,7 +96,7 @@ class HourlyPrecipitationAdapter(
                 null, null,
                 null, null,
                 precipitation?.value?.toFloat() ?: 0f,
-                precipitation?.formatValue(activity),
+                precipitation?.formatValue(activity, valueDecimals = labelDecimals),
                 mHighestPrecipitation,
                 0f
             )

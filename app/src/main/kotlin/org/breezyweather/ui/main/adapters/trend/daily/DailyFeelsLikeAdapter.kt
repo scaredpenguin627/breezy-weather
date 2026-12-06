@@ -36,6 +36,7 @@ import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.ui.theme.weatherView.WeatherViewController
 import org.breezyweather.unit.formatting.UnitWidth
+import org.breezyweather.unit.formatting.trendLabelDecimals
 import org.breezyweather.unit.temperature.TemperatureUnit
 import kotlin.math.max
 
@@ -54,6 +55,13 @@ class DailyFeelsLikeAdapter(
     private val mNighttimeTemperatures: Array<Float?>
     private var mHighestTemperature: Float? = null
     private var mLowestTemperature: Float? = null
+
+    /**
+     * Decimals the labels need so that the printed number and the plotted height agree.
+     */
+    private val labelDecimals: Int by lazy {
+        trendLabelDecimals(temperatureUnit, mHighestTemperature?.toDouble(), mLowestTemperature?.toDouble())
+    }
 
     inner class ViewHolder(itemView: View) : AbsDailyTrendAdapter.ViewHolder(itemView) {
         private val mPolylineAndHistogramView =
@@ -128,14 +136,16 @@ class DailyFeelsLikeAdapter(
                         activity,
                         temperatureUnit,
                         valueWidth = UnitWidth.NARROW,
-                        unitWidth = UnitWidth.NARROW
+                        unitWidth = UnitWidth.NARROW,
+                        valueDecimals = labelDecimals
                     ),
                 daily.night?.temperature?.feelsLikeTemperature
                     ?.formatMeasure(
                         activity,
                         temperatureUnit,
                         valueWidth = UnitWidth.NARROW,
-                        unitWidth = UnitWidth.NARROW
+                        unitWidth = UnitWidth.NARROW,
+                        valueDecimals = labelDecimals
                     ),
                 mHighestTemperature,
                 mLowestTemperature,

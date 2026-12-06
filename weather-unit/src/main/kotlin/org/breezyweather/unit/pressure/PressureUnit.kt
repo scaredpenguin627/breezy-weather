@@ -33,7 +33,7 @@ enum class PressureUnit(
     override val displayName: UnitTranslation,
     override val nominative: UnitTranslation,
     override val per: UnitTranslation? = null,
-    val convertFromReference: (Double) -> Double,
+    override val convertFromReference: (Double) -> Double,
     val convertToReference: (Double) -> Double,
     override val decimals: UnitDecimals,
     val chartStep: Double,
@@ -173,6 +173,7 @@ enum class PressureUnit(
         showSign: Boolean,
         useNumberFormatter: Boolean,
         useMeasureFormat: Boolean,
+        decimals: Int?,
     ): String {
         // Translations missing for Esperanto in CLDR
         if (locale.language.equals("eo", ignoreCase = true)) {
@@ -184,7 +185,8 @@ enum class PressureUnit(
                 locale = locale,
                 showSign = showSign,
                 useNumberFormatter = useNumberFormatter,
-                useMeasureFormat = useMeasureFormat
+                useMeasureFormat = useMeasureFormat,
+                decimals = decimals
             )
         }
 
@@ -210,7 +212,8 @@ enum class PressureUnit(
             locale = correctedLocale,
             showSign = showSign,
             useNumberFormatter = useNumberFormatter,
-            useMeasureFormat = useNumberFormatter
+            useMeasureFormat = useNumberFormatter,
+            decimals = decimals
         )
     }
 
